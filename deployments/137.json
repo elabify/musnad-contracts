@@ -1,0 +1,22 @@
+{
+  "chainId": 137,
+  "name": "Polygon PoS",
+  "explorer": "https://polygonscan.com",
+  "identityRegistry": "0x56CCaCEf210fc24007a8C327C10540Ea0d5ac52A",
+  "revocationRegistry": "0xcb51a95afeaC0Cd9698a4E46dA199476eC5E45B2",
+  "lightweightVerifier": "0xd976ce0F0874df9b798814349DbB2D2F67eac54c",
+  "cscaRegistry": "0x0c3f236C2e1B621201817c4096Fd6DB68b8539D0",
+  "identityRegistryImpl": "0x8ca4260A49F4B05c652F926Cc402D909CA0881dB",
+  "revocationRegistryImpl": "0xE7fEB5050E71Eb5Aa6040AE34380B1fF40abA2Ff",
+  "cscaRegistryImpl": "0x28b89156788b883faB805E598F99Dcc70EB3f1ea",
+  "cscaRegistryCount": 714,
+  "cscaRegistryCountAsOf": 1796644048,
+  "deployer": "0x1B19828f5CAC60e062A0b79C372F65d07D28B919",
+  "deployedAt": 1796623721,
+  "buildHash": "0x7f492e6db6dc90034ad64a611e86193daeeec05fbdd952367ad59908f1bb35be",
+  "evmVersion": "cancun",
+  "note": "First MAINNET deploy outside Ethereum (2026-12-07), via the issuer console, signed through OpenBao, so there is no forge broadcast log for this chain. Polygon headers carry no excessBlobGas, parentBeaconBlockRoot or withdrawalsRoot because bor runs its own consensus and header format, which makes the chain look pre-Cancun; all four Cancun opcodes are present and the pinned cancun bytecode is correct. ADDRESS COLLISIONS, four of them, because every chain is deployed by the same EOA from the same nonce sequence: identityRegistry 0x56CCaCEf210fc24007a8C327C10540Ea0d5ac52A is also Sepolia's RETIRED revocationRegistry; identityRegistryImpl 0x8ca4260A49F4B05c652F926Cc402D909CA0881dB is also Sepolia's RETIRED identityRegistry; revocationRegistryImpl 0xE7fEB5050E71Eb5Aa6040AE34380B1fF40abA2Ff is also Sepolia's RETIRED lightweightVerifier; lightweightVerifier 0xd976ce0F0874df9b798814349DbB2D2F67eac54c is also Base Sepolia's LIVE revocationRegistry. Never resolve any of these without a chain id, and never copy a retired array between chains: the addresses match while the roles do not. cscaRegistry is deployed but EMPTY. Do NOT put it in the verifier's ELABIFY_EXTRA_CHAINS entry for this chain: an empty registry answers isCscaValidAt false rather than unknown, which turns cscaProvenanceValid from a vacuous null into a hard negative on every passport. retiredRevocationRegistries is empty and that is the point: it is recorded from day one so the first redeploy has a structured field to append to rather than prose (ADR-0091). CSCA POOL: the cscaRegistry here is POPULATED, not empty. Verified on-chain 2026-12-07: count() returns 714, the same pool Base carries, and isAnchored() returns true for sample certificates whose sha256 DER hashes were computed locally. The RPC's eth_chainId was confirmed before reading, because this address is shared with Polygon. Earlier records in this repo described it as deployed-but-empty; that was wrong, and the clients now pin it.",
+  "retiredRevocationRegistries": [],
+  "retiredIdentityRegistries": [],
+  "retiredLightweightVerifiers": []
+}

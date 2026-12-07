@@ -1,0 +1,17 @@
+{
+  "chainId": 1672,
+  "name": "Pharos",
+  "explorer": "https://pharosscan.xyz",
+  "rpcUrl": "https://pharos.drpc.org",
+  "note": "MAINNET, and anchoring here is INTENTIONAL: Pharos provided the PROS for it free of charge and we are glad to support the chain, so flushes spend real mainnet gas by design. See ADR-0084. Console-deployed (ADR-0041), so there is no broadcast/ record; this file was reconstructed FROM CHAIN and checked against source. All three implementations matched HEAD by comparing eth_getCode against the local build with the solc metadata CBOR stripped and immutable spans zeroed, and the owner was confirmed via hasRole(DEFAULT_ADMIN_ROLE). All six contracts verified on socialscan 2026-09-03. ADDRESS COLLISIONS, read before resolving any address here: the same deployer replayed the same nonce sequence across chains, so the three PROXY addresses are identical to Pharos Atlantic Testnet's (deployments/688689.json) while the IMPLEMENTATIONS differ; identityRegistry 0x56CCaCEf is also Sepolia's retired revocationRegistry and revocationRegistryImpl 0xe7fEB505 is also Sepolia's retired lightweightVerifier (deployments/11155111.json). Never resolve one of these without a chain id. The cscaRegistry here is EMPTY (count 0) because the CSCA pool has only ever been anchored to the testnet; that is a real gap and not a misread.",
+  "identityRegistry": "0x56CCaCEf210fc24007a8C327C10540Ea0d5ac52A",
+  "identityRegistryImpl": "0x8ca4260A49F4B05c652F926Cc402D909CA0881dB",
+  "revocationRegistry": "0xcb51a95afeaC0Cd9698a4E46dA199476eC5E45B2",
+  "revocationRegistryImpl": "0xE7fEB5050E71Eb5Aa6040AE34380B1fF40abA2Ff",
+  "cscaRegistry": "0x0c3f236C2e1B621201817c4096Fd6DB68b8539D0",
+  "cscaRegistryImpl": "0x28b89156788B883fAB805e598f99dcC70Eb3f1EA",
+  "owner": "0x1B19828f5CAC60e062A0b79C372F65d07D28B919",
+  "cscaAnchored": 0,
+  "verifierApi": "https://api.socialscan.io/pharos-mainnet/v1/explorer/command_api/contract",
+  "verifyCommand": "forge verify-contract <addr> <src>:<name> --chain-id 1672 --verifier blockscout --verifier-url https://api.socialscan.io/pharos-mainnet/v1/explorer/command_api/contract --compiler-version 0.8.24"
+}

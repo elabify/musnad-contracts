@@ -1,0 +1,20 @@
+{
+  "chainId": 688689,
+  "name": "Pharos Atlantic Testnet",
+  "explorer": "https://atlantic.pharosscan.xyz",
+  "rpcUrl": "https://atlantic.dplabs-internal.com",
+  "note": "Console-deployed (ADR-0041), so there is no broadcast/ record for this chain and this file was reconstructed FROM CHAIN and verified against source. Implementations were matched by comparing eth_getCode against the local build with the solc metadata CBOR stripped and immutable spans zeroed; all three match HEAD. Owner confirmed on chain via hasRole(DEFAULT_ADMIN_ROLE). All six contracts verified on socialscan 2026-09-03. ADDRESS COLLISION, read this before resolving any address here: the same deployer replayed the same nonce sequence on several chains, so these addresses ALSO carry code on Pharos MAINNET (1672) and identityRegistry 0x56CCaCEf is ALSO Sepolia's RETIRED revocationRegistry (deployments/11155111.json). The mainnet deployment (deployments/1672.json) shares these PROXY addresses but has DIFFERENT implementations, and it is a real deployment of the same source: all three of its implementations also match HEAD. An earlier note here claimed it was a different contract version because paused() appeared to revert; that was a TRANSIENT RPC error from pharos.drpc.org read as a revert, and this RPC returns 'Temporary internal error' often enough that any one-shot probe against it needs a retry before its answer is trusted. Never resolve one of these addresses without a chain id.",
+  "identityRegistry": "0x56CCaCEf210fc24007a8C327C10540Ea0d5ac52A",
+  "identityRegistryImpl": "0x8ca4260A49F4B05c652F926Cc402D909CA0881dB",
+  "revocationRegistry": "0xcb51a95afeaC0Cd9698a4E46dA199476eC5E45B2",
+  "revocationRegistryImpl": "0x3bE1ff907e354af8c8bdaE7f7fA1bE7043070cD0",
+  "cscaRegistry": "0x0c3f236C2e1B621201817c4096Fd6DB68b8539D0",
+  "cscaRegistryImpl": "0xa22e9787217C34aA71f73BF7cd36bd564fBC170A",
+  "owner": "0x1B19828f5CAC60e062A0b79C372F65d07D28B919",
+  "cscaAnchoredAt": {
+    "date": "2026-09-03",
+    "count": 687
+  },
+  "verifiedOn": "https://api.socialscan.io/pharos-atlantic-testnet/v1/explorer/command_api/contract",
+  "verifyCommand": "forge verify-contract <addr> <src>:<name> --chain-id 688689 --verifier blockscout --verifier-url https://api.socialscan.io/pharos-atlantic-testnet/v1/explorer/command_api/contract --compiler-version 0.8.24"
+}
